@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loja — Vértice</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main>
+    <section class="shop wrap">
+      <header class="shop__head">
+        <p class="eyebrow"><b>Loja</b> <span data-count aria-live="polite">25 modelos</span></p>
+        <h1 class="d shop__title" data-title>Todos os pares</h1>
+        <nav class="shop__filters" aria-label="Seções" data-filters></nav>
+        <!-- celular: um único botão de seção + escolha de 1 ou 2 colunas -->
+        <div class="shop__bar">
+          <label class="shop__select">
+            <select data-select aria-label="Seção da loja"></select>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg>
+          </label>
+          <div class="shop__view" role="group" aria-label="Colunas da grade">
+            <button type="button" data-cols="1" aria-pressed="false" aria-label="Uma coluna"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="5" y="4" width="14" height="7" rx="1"/><rect x="5" y="13" width="14" height="7" rx="1"/></svg></button>
+            <button type="button" data-cols="2" aria-pressed="true" aria-label="Duas colunas"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></button>
+          </div>
+        </div>
+      </header>
+      <h2 class="sr-only">Pares</h2>
+      <div class="shop__grid" data-grid></div>
+      <p class="shop__empty" data-empty hidden>Nenhum par nessa seção ainda. <a href="/loja/">Ver todos</a></p>
+    </section>
+    <section class="credits wrap" id="creditos" aria-labelledby="creditos-t">
+      <p class="eyebrow"><b>3D</b> Créditos</p>
+      <h2 class="d credits__title" id="creditos-t">Modelos 3D</h2>
+      <p class="credits__lead">Os tênis desta loja partem de modelos do Sketchfab sob CC BY 4.0 e CC0. Recolorimos, tiramos as marcas originais e aplicamos o símbolo Vértice. Créditos aos autores:</p>
+      <ol class="credits__list" data-credits></ol>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/loja.ts"></script>
+</body>
+</html>

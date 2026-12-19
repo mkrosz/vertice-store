@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produto — Vértice</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main>
+    <section class="pdp wrap" data-pdp>
+      <div class="pdp__viewer">
+        <div class="pdp__stage" data-stage data-cursor="Arraste" aria-label="Visualizador 3D. Arraste ou use as setas para girar; + e − aproximam" role="img" tabindex="0">
+          <img class="pdp__poster" data-poster alt="">
+          <p class="pdp__loading" data-loading><span></span>Carregando 3D</p>
+        </div>
+        <div class="pdp__tools">
+          <span class="pdp__hint">Arraste para girar</span>
+          <div class="pdp__zoom">
+            <button class="icon-btn" data-zoom="-1" aria-label="Afastar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 12h12"/></svg></button>
+            <button class="icon-btn" data-zoom="1" aria-label="Aproximar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 12h12M12 6v12"/></svg></button>
+            <button class="icon-btn" data-reset aria-label="Voltar à vista inicial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
+          </div>
+        </div>
+        <ul class="pdp__gallery" data-gallery aria-label="Cores"></ul>
+      </div>
+
+      <div class="pdp__info">
+        <nav class="pdp__crumbs eyebrow" aria-label="Você está em" data-crumbs></nav>
+        <div class="pdp__badges" data-badges></div>
+        <h1 class="d pdp__name" data-name></h1>
+        <p class="pdp__tag" data-tag></p>
+        <p class="pdp__price" data-price></p>
+
+        <div class="pdp__group">
+          <p class="pdp__label">Cor <b data-cw-name></b></p>
+          <div class="swatches" role="radiogroup" aria-label="Escolha a cor" data-swatches></div>
+        </div>
+
+        <div class="pdp__group">
+          <p class="pdp__label">Tamanho <b data-size-name>Escolha</b> <a href="#medidas" class="pdp__guide">Guia de tamanhos</a></p>
+          <div class="pdp__sizes" role="radiogroup" aria-label="Escolha o tamanho" data-sizes></div>
+          <p class="pdp__error" data-size-error role="alert" hidden>Escolha um tamanho para continuar.</p>
+        </div>
+
+        <div class="pdp__buy">
+          <button class="btn" data-add>Pôr na sacola <span class="arrow">→</span></button>
+          <p class="pdp__ship">Frete grátis acima de R$ 499. Troca em 30 dias.</p>
+        </div>
+
+        <dl class="pdp__specs" data-specs></dl>
+        <p class="pdp__hero-link" data-hero-link hidden><a href="/apice/">Veja o Ápice 01 por dentro <span class="arrow">→</span></a></p>
+      </div>
+    </section>
+
+    <section class="pdp-more wrap">
+      <div class="pdp-more__col" id="medidas">
+        <p class="eyebrow"><b>01</b> Medidas</p>
+        <h2 class="d pdp-more__title">Guia de tamanhos</h2>
+        <p class="pdp-more__lead">Meça o pé no fim do dia, do calcanhar ao dedo mais longo, e some 1 cm de folga.</p>
+        <table class="pdp-table" data-size-table></table>
+      </div>
+      <div class="pdp-more__col">
+        <p class="eyebrow"><b>02</b> Avaliações</p>
+        <h2 class="d pdp-more__title" data-rating></h2>
+        <p class="pdp-more__note">Avaliações de exemplo, escritas para este projeto de portfólio.</p>
+        <ul class="pdp-reviews" data-reviews></ul>
+      </div>
+    </section>
+
+    <section class="pdp-related wrap">
+      <p class="eyebrow"><b>03</b> Complete o visual</p>
+      <h2 class="d pdp-more__title">Pares que combinam</h2>
+      <div class="pdp-related__grid" data-related></div>
+      <p class="pdp-credit" data-credit></p>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/produto.ts"></script>
+</body>
+</html>

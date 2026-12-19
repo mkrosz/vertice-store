@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sacola — Vértice</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main>
+    <section class="bag wrap" data-bag>
+      <header class="bag__head">
+        <p class="eyebrow"><b>Sacola</b> <span data-bag-count>0 pares</span></p>
+        <h1 class="d bag__title">Sua sacola</h1>
+      </header>
+
+      <div class="bag__body" data-bag-body>
+        <div>
+          <ol class="bag__list" data-bag-list aria-label="Itens da sacola"></ol>
+          <p class="bag__flash" data-bag-flash role="status" hidden></p>
+        </div>
+
+        <aside class="bag__summary" aria-label="Resumo">
+          <div class="bag__ship" data-ship>
+            <p data-ship-text></p>
+            <span class="bag__ship-bar"><i data-ship-bar></i></span>
+          </div>
+          <dl class="bag__totals">
+            <div><dt>Subtotal</dt><dd data-subtotal></dd></div>
+            <div><dt>Frete</dt><dd data-freight></dd></div>
+            <div class="bag__grand"><dt>Total</dt><dd data-total></dd></div>
+          </dl>
+          <p class="bag__install" data-install></p>
+          <a class="btn" href="#checkout" data-go-checkout>Ir para o pagamento <span class="arrow">→</span></a>
+          <a class="bag__keep" href="/loja/">Continuar comprando</a>
+        </aside>
+      </div>
+
+      <div class="bag__empty" data-bag-empty hidden>
+        <p class="lead">Nada aqui ainda. Escolha um par e volte.</p>
+        <div class="bag__empty-ctas">
+          <a class="btn" href="/loja/">Ver a loja <span class="arrow">→</span></a>
+          <a class="btn ghost" href="/apice/">Conhecer o Ápice 01</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="checkout wrap" id="checkout" data-checkout aria-labelledby="checkout-t" hidden>
+      <header class="checkout__head">
+        <p class="eyebrow"><b>Checkout</b> Simulado</p>
+        <h2 class="d checkout__title" id="checkout-t">Pagamento</h2>
+      </header>
+
+      <div class="checkout__warn" role="note">
+        <strong>Projeto de portfólio.</strong>
+        Este checkout é só uma demonstração: não digite dados reais. Nada sai do seu navegador, nada é cobrado e nenhum par é enviado.
+        <button type="button" class="checkout__fill" data-fill>Preencher com dados de exemplo</button>
+      </div>
+
+      <form class="checkout__form" data-form novalidate autocomplete="off">
+        <fieldset>
+          <legend><span class="d">01</span> Entrega</legend>
+          <div class="field field--wide">
+            <label for="f-nome">Nome</label>
+            <input id="f-nome" name="nome" required minlength="3">
+            <p class="field__err" hidden>Digite um nome com pelo menos 3 letras.</p>
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" required>
+            <p class="field__err" hidden>Use o formato nome@exemplo.com.</p>
+          </div>
+          <div class="field">
+            <label for="f-cep">CEP</label>
+            <input id="f-cep" name="cep" inputmode="numeric" required pattern="\d{5}-?\d{3}" placeholder="00000-000" maxlength="9">
+            <p class="field__err" hidden>O CEP tem 8 números.</p>
+          </div>
+          <div class="field field--wide">
+            <label for="f-end">Endereço e número</label>
+            <input id="f-end" name="endereco" required minlength="5">
+            <p class="field__err" hidden>Digite rua e número.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="d">02</span> Pagamento</legend>
+          <div class="pay" role="radiogroup" aria-label="Forma de pagamento">
+            <label class="pay__opt"><input type="radio" name="pagamento" value="pix" checked><span><b>Pix</b><small>5% de desconto · simulado</small></span></label>
+            <label class="pay__opt"><input type="radio" name="pagamento" value="cartao"><span><b>Cartão</b><small>Até 10× sem juros · simulado</small></span></label>
+            <label class="pay__opt"><input type="radio" name="pagamento" value="boleto"><span><b>Boleto</b><small>Vence em 3 dias · simulado</small></span></label>
+          </div>
+          <p class="pay__note">Nenhuma forma de pagamento pede número de cartão ou conta aqui. É tudo demonstração.</p>
+        </fieldset>
+
+        <div class="checkout__end">
+          <p class="checkout__total">Total <b data-pay-total></b></p>
+          <button class="btn" type="submit">Fechar pedido simulado <span class="arrow">→</span></button>
+        </div>
+      </form>
+    </section>
+
+    <section class="done wrap" data-done hidden aria-live="polite">
+      <p class="eyebrow"><b>Pedido simulado</b> <span data-order></span></p>
+      <h1 class="d done__title">Pronto. Agora é correr.</h1>
+      <p class="lead">Este pedido não existe de verdade: nada foi cobrado, nada foi enviado e nenhum dado saiu do seu navegador. Obrigado por testar a Vértice.</p>
+      <ul class="done__list" data-done-list></ul>
+      <a class="btn" href="/loja/">Voltar para a loja <span class="arrow">→</span></a>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/carrinho.ts"></script>
+</body>
+</html>

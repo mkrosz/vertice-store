@@ -1,0 +1,18 @@
+.swatches { display: flex; gap: 10px; }
+.swatch {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: inset 0 0 0 1px #ffffff26;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease-out);
+}
+.swatch::before, .swatch::after { content: ''; position: absolute; inset: 0; }
+.swatch::before { background: var(--a); }
+.swatch::after { background: var(--b); clip-path: polygon(0 62%, 100% 38%, 100% 100%, 0 100%); }
+.swatch[aria-checked='true'] { transform: scale(1.12); box-shadow: 0 0 0 2px var(--vt-asfalto), 0 0 0 4px var(--vt-giz); }
+.swatch:hover { transform: scale(1.12); }
+/* cor limitada da campanha: selo em cima da bolinha */
+.swatch-wrap { position: relative; display: grid; }
+/* cor limitada da campanha: losango na quina da bolinha */
+.swatch-wrap i { position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; background: var(--c); transform: rotate(45deg); box-shadow: 0 0 0 2px var(--vt-asfalto); pointer-events: none; z-index: 1; }

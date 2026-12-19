@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ápice 01 — Vértice</title>
+  <meta name="description" content="Ápice 01: placa de carbono, 82% de retorno de energia, 198 g. Monte o seu e vá ao vértice.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="apx-page">
+  <!-- camadas fixas: céu da corrida noturna, palco 3D, feixe de luz, rótulos da vista explodida -->
+  <div class="apx-sky" data-sky aria-hidden="true"><div class="paper-bg" id="sky-bg"></div></div>
+  <div class="apx-foam paper-bg" id="foam-bg" aria-hidden="true"></div>
+  <div class="apx-stage" data-stage aria-hidden="true"></div>
+  <div class="apx-beam" data-beam aria-hidden="true"></div>
+  <div class="apx-labels" data-labels aria-hidden="true"></div>
+
+  <!-- abertura: o símbolo se desenha e se parte -->
+  <div class="apx-intro" data-intro aria-hidden="true">
+    <svg viewBox="0 0 100 100" class="apx-intro__mark">
+      <polygon class="pa" points="52,4 70,4 96,96 76,96"/>
+      <polygon class="pb" points="4,74 46,46 50,62 30,74"/>
+    </svg>
+    <p class="apx-intro__count eyebrow" data-intro-count>Carregando 0%</p>
+  </div>
+
+  <nav class="apx-chapters" aria-label="Capítulos do Ápice 01" data-chapters></nav>
+
+  <main class="apx">
+    <!-- 1 · abertura -->
+    <section class="ch ch--open" id="abertura" data-ch="Abertura">
+      <div class="ch__sticky">
+        <div class="wrap ch-open__inner">
+          <p class="eyebrow"><b>01</b> Vértice · Corrida · Placa de carbono</p>
+          <h1 class="d ch-open__title" data-open-title><span>Ápice</span><span>01</span></h1>
+          <p class="ch-open__sub" data-open-sub>82% de retorno. 198 g. Vá ao vértice.</p>
+          <p class="ch-open__hint" data-open-hint><span></span>Role para entrar</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · giro de apresentação -->
+    <section class="ch ch--orbit" id="giro" data-ch="Giro">
+      <div class="ch__sticky">
+        <div class="wrap ch-orbit__inner">
+          <p class="ch-orbit__line l" data-orbit-line><span class="eyebrow"><b>02</b> Apresentação</span>Feito para o sub-3.</p>
+          <p class="ch-orbit__line r" data-orbit-line><b class="d">198 g</b>no tamanho 42. Mais leve que um copo d'água.</p>
+          <p class="ch-orbit__line l" data-orbit-line><b class="d">8 mm</b>de drop. Pisada de antepé sem esforço.</p>
+          <p class="ch-orbit__line r" data-orbit-line><b class="d">39 mm</b>de espuma no calcanhar. O máximo que a regra permite é 40.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · anatomia -->
+    <section class="ch ch--anatomy" id="anatomia" data-ch="Anatomia">
+      <div class="ch__sticky">
+        <div class="wrap ch-anat__inner">
+          <div class="ch-anat__head" data-anat-head>
+            <p class="eyebrow"><b>03</b> Anatomia</p>
+            <h2 class="d ch__title">Cinco camadas.<br>Nenhuma sobrando.</h2>
+          </div>
+          <dl class="ch-anat__stats" data-anat-stats>
+            <div><dt>Retorno de energia</dt><dd class="d"><span data-count-to="82">0</span>%</dd></div>
+            <div><dt>Peso (42)</dt><dd class="d"><span data-count-to="198">0</span> g</dd></div>
+            <div><dt>Drop</dt><dd class="d"><span data-count-to="8">0</span> mm</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · a espuma -->
+    <section class="ch ch--foam" id="espuma" data-ch="Espuma">
+      <div class="ch__sticky">
+        <div class="wrap ch-foam__inner">
+          <div class="ch-foam__text" data-foam-text>
+            <p class="eyebrow"><b>04</b> Espuma Pulso</p>
+            <h2 class="d ch__title">Afunda.<br>Devolve.</h2>
+            <p class="lead">Espuma de PEBA expandida com nitrogênio. Cada pisada comprime até 38% da entressola e devolve 82% da energia para o próximo passo.</p>
+          </div>
+          <div class="ch-foam__meter" data-foam-meter>
+            <div><span>Compressão</span><b class="d" data-squash-val>0%</b></div>
+            <div><span>Retorno</span><b class="d" data-return-val>82%</b></div>
+            <i><em data-squash-bar></em></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · placa de carbono -->
+    <section class="ch ch--plate" id="placa" data-ch="Placa">
+      <div class="ch__sticky">
+        <div class="wrap ch-plate__inner">
+          <div class="ch-plate__text" data-plate-text>
+            <p class="eyebrow"><b>05</b> Raio-X</p>
+            <h2 class="d ch__title">Carbono<br>de ponta<br>a ponta.</h2>
+            <ul class="ch-plate__list">
+              <li><b>1,2 mm</b> de fibra de carbono contínua</li>
+              <li><b>22°</b> de curva na biqueira: o pé rola sozinho</li>
+              <li><b>4%</b> menos gasto de energia por quilômetro*</li>
+            </ul>
+            <p class="ch__note">* Número de exemplo. Projeto de portfólio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · configurador -->
+    <section class="ch ch--config" id="configurador" data-ch="Configurador">
+      <div class="ch__sticky">
+        <div class="wrap ch-config__inner">
+          <div class="cfg" data-cfg>
+            <p class="eyebrow"><b>06</b> Configurador</p>
+            <h2 class="d ch__title">Monte<br>o seu.</h2>
+            <p class="cfg__lead">Comece por uma cor oficial ou pinte cada parte. A combinação fica salva e vai com você para a sacola.</p>
+
+            <p class="cfg__label">Cores oficiais</p>
+            <div class="swatches cfg__presets" role="radiogroup" aria-label="Cores oficiais" data-presets></div>
+
+            <div class="cfg__parts" data-parts></div>
+
+            <p class="cfg__result" aria-live="polite"><span>Sua escolha</span><b data-cfg-name></b></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · corrida noturna -->
+    <section class="ch ch--night" id="noite" data-ch="Corrida noturna">
+      <div class="ch__sticky">
+        <div class="wrap ch-night__inner">
+          <div class="ch-night__text" data-night-text>
+            <p class="eyebrow"><b>07</b> Corrida noturna</p>
+            <h2 class="d ch__title">A cidade<br>dorme.<br>Você não.</h2>
+          </div>
+          <dl class="ch-night__facts" data-night-facts>
+            <div><dt>Refletivo</dt><dd><b class="d">360°</b> visível a 150 m</dd></div>
+            <div><dt>Solado</dt><dd><b class="d">+30%</b> de tração no molhado</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · comparativo -->
+    <section class="ch-compare section" id="numeros" data-ch="Números">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal><b>08</b> Números finais</p>
+        <h2 class="d ch__title ch-compare__title" data-split>Contra a média.</h2>
+        <p class="ch-compare__legend" data-reveal><span class="k a"></span>Ápice 01 <span class="k m"></span>Média do mercado*</p>
+        <div class="bars" data-bars></div>
+        <p class="ch__note">* Média fictícia de tênis de corrida com placa, criada para este projeto de portfólio.</p>
+      </div>
+    </section>
+
+    <!-- 9 · compra -->
+    <section class="ch-buy" id="comprar" data-ch="Comprar">
+      <div class="wrap ch-buy__grid">
+        <div class="ch-buy__media">
+          <span class="ch-buy__word d" aria-hidden="true">Ápice</span>
+          <img class="ch-buy__img" data-buy-img alt="" width="900" height="640" decoding="async">
+        </div>
+        <div class="ch-buy__panel">
+          <p class="eyebrow"><b>09</b> Comprar</p>
+          <h2 class="d ch-buy__name">Ápice 01</h2>
+          <p class="ch-buy__price"><b class="d" data-buy-price></b><em data-buy-install></em></p>
+          <div class="ch-buy__group">
+            <p class="pdp__label">Cor <b data-buy-cw></b></p>
+            <a class="ch-buy__change" href="#configurador" data-goto="configurador">Mudar no configurador</a>
+          </div>
+          <div class="ch-buy__group">
+            <p class="pdp__label" id="buy-size-label">Tamanho <b data-size-name></b></p>
+            <div class="pdp__sizes" role="radiogroup" aria-labelledby="buy-size-label" data-sizes></div>
+            <!-- celular: um único botão que abre a lista de tamanhos -->
+            <label class="ch-buy__select">
+              <select data-size-select aria-label="Tamanho"></select>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg>
+            </label>
+            <p class="pdp__error" data-size-error hidden role="alert">Escolha um tamanho para continuar.</p>
+          </div>
+          <div class="ch-buy__ctas">
+            <div class="magnet" data-magnet>
+              <button class="btn ch-buy__now" data-buy-now data-cursor="link">Comprar agora <span class="arrow">→</span></button>
+            </div>
+            <button class="btn ghost" data-buy-add>Pôr na sacola</button>
+          </div>
+          <p class="ch-buy__ship">Frete grátis. Troca em 30 dias.</p>
+        </div>
+      </div>
+      <p class="wrap pdp-credit" data-credit></p>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/apice.ts"></script>
+</body>
+</html>

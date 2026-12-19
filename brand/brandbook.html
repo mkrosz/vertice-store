@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vértice — Identidade Visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asfalto:#0E0E0F; --grafite:#232325; --concreto:#8C8B87; --giz:#F2F0EB;
+    --brasa:#FF4A1C; --lima:#D7FF3A;
+    --display:"Archivo", "Arial Narrow", sans-serif;
+    --texto:"Inter", system-ui, sans-serif;
+    --lean:15deg;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--asfalto);color:var(--giz);font-family:var(--texto);-webkit-font-smoothing:antialiased}
+  body{overflow-x:hidden}
+  img{display:block;max-width:100%}
+  .d{font-family:var(--display);font-weight:900;font-stretch:68%;text-transform:uppercase;line-height:.86;letter-spacing:-.01em}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 48px}
+  section{padding:140px 0;border-top:1px solid #ffffff14}
+  .eyebrow{font:600 12px/1 var(--texto);letter-spacing:.18em;text-transform:uppercase;color:var(--concreto);display:flex;gap:14px;align-items:center;margin-bottom:28px}
+  .eyebrow b{color:var(--brasa);font-weight:600}
+  h2.d{font-size:clamp(64px,9vw,148px);margin-bottom:40px}
+  p.lead{font-size:20px;line-height:1.55;max-width:640px;color:#d8d6d0}
+  .grid{display:grid;gap:24px}
+  .sym{display:block}
+
+  /* CAPA */
+  .cover{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:48px 0 56px;border:0;overflow:hidden}
+  .cover .bg{position:absolute;inset:0;background:url(ai/hero-tenis.png) center 40%/cover;opacity:.55}
+  .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0E0E0F00 30%,#0E0E0F 96%)}
+  .cover .wrap{position:relative;z-index:1;width:100%}
+  .cover-top{position:absolute;top:40px;left:0;right:0;z-index:1}
+  .cover-top .wrap{display:flex;justify-content:space-between;align-items:center;font:600 12px/1 var(--texto);letter-spacing:.18em;text-transform:uppercase;color:var(--giz)}
+  .cover h1{font-size:clamp(72px,19vw,320px);display:flex;align-items:flex-end;gap:.08em}
+  .cover h1 svg{height:.78em;width:auto;margin-bottom:.02em}
+  .cover .tag{display:flex;justify-content:space-between;align-items:flex-end;margin-top:28px;gap:40px}
+  .cover .tag .d{font-size:clamp(40px,4.6vw,72px);color:var(--brasa)}
+  .cover .tag p{max-width:380px;color:#cfcdc7;font-size:15px;line-height:1.6}
+
+  /* MANIFESTO */
+  .manifesto .d{font-size:clamp(54px,7.4vw,120px);line-height:.9}
+  .manifesto .d em{font-style:normal;color:var(--brasa)}
+  .manifesto .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px;margin-top:80px}
+  .manifesto .cols h4{font:600 13px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--lima);margin-bottom:14px}
+  .manifesto .cols p{color:#bdbbb5;line-height:1.6}
+
+  /* LOGO */
+  .logo-stage{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
+  .panel{border-radius:4px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .panel .lbl{position:absolute;left:20px;bottom:18px;font:500 12px/1 var(--texto);letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+  .lockup{display:flex;align-items:center;gap:.22em;font-size:96px}
+  .lockup svg{height:.86em;width:auto}
+  .lockup .d{line-height:.8}
+  .construct{background:var(--grafite);aspect-ratio:1}
+  .construct svg{width:72%}
+  .versions{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:24px}
+  .versions .panel{aspect-ratio:4/3}
+  .versions svg{height:42%;width:auto}
+  .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+  .rule{background:var(--grafite);padding:28px;border-radius:4px}
+  .rule h4{font:600 13px/1 var(--texto);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+  .rule p{color:#a9a7a1;font-size:14px;line-height:1.6}
+  .donts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:24px}
+  .dont{aspect-ratio:1;background:var(--grafite);border-radius:4px;position:relative;display:flex;align-items:center;justify-content:center}
+  .dont svg{height:44%;width:auto}
+  .dont::before,.dont::after{content:"";position:absolute;width:2px;height:28px;background:var(--brasa);right:22px;top:14px;transform:rotate(45deg)}
+  .dont::after{transform:rotate(-45deg)}
+  .dont span{position:absolute;left:18px;bottom:16px;font-size:12px;color:#a9a7a1}
+
+  /* CORES */
+  .colors{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:300px 220px;gap:12px}
+  .sw{border-radius:4px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+  .sw .n{font-family:var(--display);font-weight:900;font-stretch:68%;font-size:44px;text-transform:uppercase;line-height:.9}
+  .sw dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font:500 12px/1.5 var(--texto);opacity:.8}
+  .sw dt{opacity:.6}
+  .ratio{display:flex;height:56px;margin-top:24px;border-radius:4px;overflow:hidden}
+  .ratio div{display:flex;align-items:center;padding:0 16px;font:600 12px/1 var(--texto);letter-spacing:.1em}
+
+  /* TIPO */
+  .type{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+  .type .card{background:var(--grafite);border-radius:4px;padding:40px}
+  .specimen{font-size:220px;color:var(--giz)}
+  .scale{margin-top:24px;display:flex;flex-direction:column;gap:22px}
+  .scale div{display:grid;grid-template-columns:120px 1fr;align-items:baseline;border-bottom:1px solid #ffffff12;padding-bottom:18px}
+  .scale small{font:500 12px/1.3 var(--texto);color:var(--concreto)}
+
+  /* ELEMENTOS */
+  .lean-demo{position:relative;height:420px;background:var(--brasa);border-radius:4px;overflow:hidden;color:var(--asfalto)}
+  .lean-demo .stripe{position:absolute;top:-20%;height:140%;width:90px;background:var(--asfalto);transform:skewX(calc(var(--lean) * -1))}
+  .lean-demo .txt{position:absolute;left:48px;bottom:40px;font-size:130px}
+  .elements{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:24px}
+  .el{background:var(--grafite);border-radius:4px;padding:28px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
+  .el p{color:#a9a7a1;font-size:14px;line-height:1.6}
+  .btn{display:inline-flex;align-items:center;gap:12px;background:var(--brasa);color:var(--asfalto);padding:16px 26px;font:600 14px/1 var(--texto);letter-spacing:.06em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);align-self:flex-start}
+  .btn.ghost{background:transparent;color:var(--giz);box-shadow:inset 0 0 0 1.5px var(--giz);clip-path:none}
+  .chip{display:inline-block;background:var(--lima);color:var(--asfalto);font:700 11px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;padding:8px 10px;transform:skewX(calc(var(--lean) * -1))}
+  .chip span{display:inline-block;transform:skewX(var(--lean))}
+
+  /* VOZ */
+  .voice{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .voice .card{background:var(--grafite);border-radius:4px;padding:36px}
+  .voice ul{list-style:none;display:flex;flex-direction:column;gap:18px;margin-top:20px}
+  .voice li{font-family:var(--display);font-weight:800;font-stretch:72%;font-size:34px;text-transform:uppercase;line-height:1}
+  .voice li small{display:block;font:400 14px/1.5 var(--texto);text-transform:none;color:#a9a7a1;margin-top:6px}
+  .no li{color:#6d6c68;text-decoration:line-through;text-decoration-color:var(--brasa);text-decoration-thickness:3px}
+
+  /* FOTO */
+  .photos{display:grid;grid-template-columns:1fr 1.6fr;grid-template-rows:auto auto;gap:24px}
+  .photos figure{position:relative;border-radius:4px;overflow:hidden;background:#000}
+  .photos img{width:100%;height:100%;object-fit:cover}
+  .photos .tall{grid-row:span 2}
+  .photos figcaption{position:absolute;left:18px;bottom:16px;font:500 12px/1 var(--texto);letter-spacing:.12em;text-transform:uppercase;background:#0E0E0Fcc;padding:8px 10px}
+  .poster-type{position:absolute;left:28px;top:28px;font-size:84px;color:var(--giz)}
+  .poster-type span{color:var(--brasa)}
+
+  footer{padding:80px 0;border-top:1px solid #ffffff14;color:var(--concreto);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center}
+  @media (max-width:900px){
+    .wrap{padding:0 22px}
+    .logo-stage,.type,.voice,.photos,.manifesto .cols,.elements,.rules{grid-template-columns:1fr}
+    .versions,.donts{grid-template-columns:1fr 1fr}
+    .colors{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+    .colors .sw{min-height:200px}
+    .lockup{font-size:56px}
+    .specimen{font-size:140px}
+    .photos .tall{grid-row:auto}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="v" viewBox="0 0 100 100">
+      <polygon points="52,4 70,4 96,96 76,96"/>
+      <polygon points="4,74 46,46 50,62 30,74"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- CAPA -->
+<header class="cover">
+  <div class="bg"></div>
+  <div class="cover-top"><div class="wrap"><span>Vértice® — Manual de identidade</span><span>v1.0 · 2026</span></div></div>
+  <div class="wrap">
+    <h1 class="d"><svg class="sym" viewBox="0 0 100 100" fill="var(--brasa)"><use href="#v"/></svg>Vértice</h1>
+    <div class="tag">
+      <span class="d">Vá ao vértice.</span>
+      <p>Tênis de corrida para quem trata cada limite como ponto de partida. Este manual reúne o símbolo, as cores, a tipografia e a voz da marca.</p>
+    </div>
+  </div>
+</header>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <div class="wrap">
+    <div class="eyebrow"><b>01</b> Manifesto</div>
+    <p class="d">Todo limite tem um ponto mais alto. <em>A gente corre até ele.</em> Depois, procura o próximo.</p>
+    <div class="cols">
+      <div><h4>Propósito</h4><p>Fazer cada corredor sentir que está um passo à frente de quem era ontem, do primeiro 5 km à maratona.</p></div>
+      <div><h4>Personalidade</h4><p>Direta, intensa, urbana. Confiante sem ser arrogante. Fala pouco e diz muito.</p></div>
+      <div><h4>Promessa</h4><p>Engenharia que você sente na pisada. Cada camada do tênis existe por um motivo, e a gente mostra qual.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow"><b>02</b> Logo</div>
+    <h2 class="d">O Arranque</h2>
+    <p class="lead">O símbolo é um Λ partido: o vértice de uma montanha e, ao mesmo tempo, a perna de um corredor no instante da largada. A haste longa é o impulso. A curta, separada por um corte, é o passo que acabou de sair do chão.</p>
+
+    <div class="logo-stage" style="margin-top:64px">
+      <div class="panel" style="background:var(--giz);color:var(--asfalto);aspect-ratio:auto;min-height:520px">
+        <div class="lockup"><svg class="sym" viewBox="0 0 100 100" fill="var(--asfalto)"><use href="#v"/></svg><span class="d">Vértice</span></div>
+        <span class="lbl">Assinatura principal</span>
+      </div>
+      <div class="panel construct">
+        <svg viewBox="-10 -10 120 120">
+          <g stroke="#ffffff30" stroke-width=".3" fill="none">
+            <path d="M0 0H100V100H0Z M0 25H100 M0 50H100 M0 75H100 M25 0V100 M50 0V100 M75 0V100"/>
+          </g>
+          <use href="#v" width="100" height="100" fill="var(--brasa)" opacity=".92"/>
+          <g stroke="var(--lima)" stroke-width=".5" fill="none" stroke-dasharray="1.5 1.2">
+            <line x1="45.7" y1="-20" x2="80.8" y2="115"/>
+            <line x1="-8" y1="82" x2="58" y2="38"/>
+          </g>
+          <text x="82" y="-2" fill="var(--lima)" font-size="5" font-family="Inter">15°</text>
+          <text x="-6" y="90" fill="var(--lima)" font-size="5" font-family="Inter">34°</text>
+        </svg>
+        <span class="lbl">Construção · grade 4×4</span>
+      </div>
+    </div>
+
+    <div class="versions">
+      <div class="panel" style="background:var(--asfalto);box-shadow:inset 0 0 0 1px #ffffff1a"><svg viewBox="0 0 100 100" fill="var(--brasa)"><use href="#v"/></svg><span class="lbl">Brasa sobre Asfalto</span></div>
+      <div class="panel" style="background:var(--brasa)"><svg viewBox="0 0 100 100" fill="var(--asfalto)"><use href="#v"/></svg><span class="lbl" style="color:var(--asfalto)">Asfalto sobre Brasa</span></div>
+      <div class="panel" style="background:var(--giz)"><svg viewBox="0 0 100 100" fill="var(--asfalto)"><use href="#v"/></svg><span class="lbl" style="color:var(--asfalto)">Positiva</span></div>
+      <div class="panel" style="background:var(--lima)"><svg viewBox="0 0 100 100" fill="var(--asfalto)"><use href="#v"/></svg><span class="lbl" style="color:var(--asfalto)">Edição Pista</span></div>
+    </div>
+
+    <div class="rules">
+      <div class="rule"><h4>Área de proteção</h4><p>Ao redor do símbolo, deixe livre a largura da haste longa (18% da altura). Na assinatura, o espaço entre símbolo e nome é o mesmo.</p></div>
+      <div class="rule"><h4>Tamanho mínimo</h4><p>Símbolo: 16 px na tela, 6 mm no impresso. Assinatura completa: 88 px, 24 mm. Abaixo disso, use só o símbolo.</p></div>
+      <div class="rule"><h4>O símbolo sozinho</h4><p>Como a marca da Vértice é reconhecível pela forma, o símbolo pode aparecer sem o nome em produto, ícone de app, redes e calçados.</p></div>
+    </div>
+
+    <div class="donts">
+      <div class="dont"><svg viewBox="0 0 100 100" fill="var(--brasa)" style="transform:scaleX(-1)"><use href="#v"/></svg><span>Não espelhar</span></div>
+      <div class="dont"><svg viewBox="0 0 100 100" fill="var(--brasa)" style="transform:scale(1.7,.75)"><use href="#v"/></svg><span>Não distorcer</span></div>
+      <div class="dont"><svg viewBox="0 0 100 100" fill="url(#g)" style="overflow:visible"><defs><linearGradient id="g"><stop offset="0" stop-color="#7b2bff"/><stop offset="1" stop-color="#FF4A1C"/></linearGradient></defs><use href="#v"/></svg><span>Não usar degradê</span></div>
+      <div class="dont"><svg viewBox="0 0 100 100" fill="var(--brasa)"><polygon points="52,4 70,4 96,96 76,96"/><polygon points="4,74 58,38 62,54 30,74"/></svg><span>Não fechar o corte</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CORES -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow"><b>03</b> Cor</div>
+    <h2 class="d">Asfalto e Brasa</h2>
+    <p class="lead">A paleta vem da rua à noite: asfalto molhado, luz de poste laranja e o brilho dos refletivos. O preto domina, a Brasa marca o que importa, e o Lima aparece pouco, só em detalhes.</p>
+
+    <div class="colors" style="margin-top:64px">
+      <div class="sw" style="background:var(--asfalto);box-shadow:inset 0 0 0 1px #ffffff1f;grid-row:span 2">
+        <span class="n">Asfalto</span>
+        <dl><dt>HEX</dt><dd>#0E0E0F</dd><dt>RGB</dt><dd>14 14 15</dd><dt>CMYK</dt><dd>70 60 60 90</dd><dt>Uso</dt><dd>Base de tudo · 60%</dd></dl>
+      </div>
+      <div class="sw" style="background:var(--brasa);color:var(--asfalto)">
+        <span class="n">Brasa</span>
+        <dl><dt>HEX</dt><dd>#FF4A1C</dd><dt>RGB</dt><dd>255 74 28</dd><dt>Pantone</dt><dd>Orange 021 C</dd><dt>Uso</dt><dd>Símbolo, ação · 10%</dd></dl>
+      </div>
+      <div class="sw" style="background:var(--giz);color:var(--asfalto)">
+        <span class="n">Giz</span>
+        <dl><dt>HEX</dt><dd>#F2F0EB</dd><dt>RGB</dt><dd>242 240 235</dd><dt>Uso</dt><dd>Texto, fundos claros · 25%</dd></dl>
+      </div>
+      <div class="sw" style="background:var(--grafite)">
+        <span class="n">Grafite</span>
+        <dl><dt>HEX</dt><dd>#232325</dd><dt>Uso</dt><dd>Superfícies, cards</dd></dl>
+      </div>
+      <div class="sw" style="background:var(--lima);color:var(--asfalto)">
+        <span class="n">Lima Pista</span>
+        <dl><dt>HEX</dt><dd>#D7FF3A</dd><dt>Uso</dt><dd>Destaques, selos · ≤ 5%</dd></dl>
+      </div>
+    </div>
+    <div class="ratio">
+      <div style="flex:60;background:var(--asfalto);box-shadow:inset 0 0 0 1px #ffffff1f">ASFALTO 60</div>
+      <div style="flex:25;background:var(--giz);color:var(--asfalto)">GIZ 25</div>
+      <div style="flex:10;background:var(--brasa);color:var(--asfalto)">BRASA 10</div>
+      <div style="flex:5;background:var(--lima);color:var(--asfalto)">5</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPOGRAFIA -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow"><b>04</b> Tipografia</div>
+    <h2 class="d">Curta e grossa</h2>
+    <div class="type">
+      <div class="card">
+        <div class="specimen d">Aa Vv</div>
+        <p style="margin-top:24px;font-size:15px;color:#a9a7a1;line-height:1.6"><b style="color:var(--giz)">Archivo, condensada (68%), peso Black.</b> Para títulos, chamadas e números. Sempre em caixa alta e com entrelinha apertada (0,86). Grátis no Google Fonts.</p>
+        <div class="scale">
+          <div><small>Display<br>160 / 0,86</small><span class="d" style="font-size:80px">Corra</span></div>
+          <div><small>Título<br>72 / 0,9</small><span class="d" style="font-size:48px">Pico de energia</span></div>
+          <div><small>Rótulo<br>13 / 600 · +18%</small><span style="font:600 13px/1 var(--texto);letter-spacing:.18em;text-transform:uppercase">Novo · Vértice Ápice 01</span></div>
+        </div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div style="font:500 96px/1 var(--texto);letter-spacing:-.04em">Aa</div>
+          <p style="margin-top:24px;font-size:15px;color:#a9a7a1;line-height:1.6"><b style="color:var(--giz)">Inter, pesos 400, 500 e 600.</b> Para textos corridos, interface, preços e descrições técnicas.</p>
+        </div>
+        <p style="font-size:18px;line-height:1.6;margin-top:40px">A espuma do Ápice 01 devolve 82% da energia de cada pisada. A placa de carbono faz o resto: transforma o impacto em impulso, quilômetro após quilômetro.</p>
+        <p style="font:600 28px/1 var(--texto);margin-top:32px">R$ 1.199,90</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ELEMENTOS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow"><b>05</b> Elementos gráficos</div>
+    <h2 class="d">Inclinação de 15°</h2>
+    <p class="lead">A haste do símbolo tem 15° de inclinação, e esse ângulo vira regra: cortes de imagem, faixas, botões e selos se inclinam para frente, sempre na direção do movimento.</p>
+    <div class="lean-demo" style="margin-top:64px">
+      <div class="stripe" style="left:58%"></div>
+      <div class="stripe" style="left:66%;width:34px"></div>
+      <div class="stripe" style="left:71%;width:12px"></div>
+      <span class="txt d">Sem linha<br>de chegada</span>
+    </div>
+    <div class="elements">
+      <div class="el">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <span class="btn">Comprar agora →</span>
+          <span class="btn ghost">Ver em 3D</span>
+        </div>
+        <p>O botão principal tem o canto direito cortado a 15°. O secundário é só o contorno.</p>
+      </div>
+      <div class="el">
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="chip"><span>Novo</span></span><span class="chip" style="background:var(--brasa)"><span>Carbono</span></span><span class="chip" style="background:var(--giz)"><span>−20%</span></span></div>
+        <p>Selos inclinados identificam lançamentos, tecnologias e ofertas. O texto dentro deles continua reto.</p>
+      </div>
+      <div class="el" style="background:var(--asfalto);box-shadow:inset 0 0 0 1px #ffffff1a">
+        <div class="d" style="font-size:96px;color:var(--brasa)">42,195<span style="font-size:.4em;color:var(--giz)"> km</span></div>
+        <p>Números grandes e técnicos falam pela marca: distância, retorno de energia, peso em gramas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOZ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow"><b>06</b> Voz</div>
+    <h2 class="d">Fala pouco</h2>
+    <div class="voice">
+      <div class="card">
+        <span class="chip"><span>Assim</span></span>
+        <ul>
+          <li>Vá ao vértice.<small>Assinatura. Imperativo, curto, um convite.</small></li>
+          <li>Hoje é dia de pico.<small>Fala com a rotina de quem treina.</small></li>
+          <li>82% de retorno. Sente aí.<small>Número técnico + gíria. Fala de engenharia sem soar como manual.</small></li>
+        </ul>
+      </div>
+      <div class="card no">
+        <span class="chip" style="background:var(--concreto)"><span>Assim não</span></span>
+        <ul>
+          <li>Descubra nossa incrível linha!<small>Genérico e cheio de adjetivos.</small></li>
+          <li>Seja a sua melhor versão ✨<small>Clichê de autoajuda, emoji fora do tom.</small></li>
+          <li>Tecnologia de ponta inovadora<small>Promete sem provar. Mostre o número.</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGEM -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow"><b>07</b> Imagem</div>
+    <h2 class="d">Noite, chão, suor</h2>
+    <p class="lead">Fotografia de corrida real, à noite e na cidade, com contraste alto e granulação de filme. O produto aparece isolado no preto, com luz de recorte. Imagens de referência de direção de arte geradas com Nano Banana 3 (produto e campanha) e Nano Banana 2 (loja e embalagem).</p>
+    <div class="photos" style="margin-top:64px">
+      <figure class="tall">
+        <img src="ai/campanha-noturna.png" alt="Corredora real em viaduto molhado à noite em São Paulo, de tênis preto com sola laranja">
+        <div class="poster-type d">Sem<br>linha de<br><span>chegada.</span></div>
+        <figcaption>Campanha · cidade à noite</figcaption>
+      </figure>
+      <figure><img src="ai/hero-tenis.png" alt="Tênis Vértice preto com entressola laranja cortada na diagonal"><figcaption>Produto · herói</figcaption></figure>
+      <figure><img src="ai/vista-explodida.png" alt="Camadas do tênis separadas lado a lado"><figcaption>Produto · camadas (base para o 3D)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- APLICAÇÕES -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow"><b>08</b> Aplicações</div>
+    <h2 class="d">No mundo</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:64px">
+      <figure style="position:relative;border-radius:4px;overflow:hidden"><img src="ai/embalagem.png" alt="Caixa preta de tênis com o símbolo da Vértice em Brasa na tampa"><figcaption style="position:absolute;left:18px;bottom:16px;font:500 12px/1 var(--texto);letter-spacing:.12em;text-transform:uppercase;background:#0E0E0Fcc;padding:8px 10px">Embalagem</figcaption></figure>
+      <figure style="position:relative;border-radius:4px;overflow:hidden"><img src="ai/loja-atrio.png" alt="Átrio circular com cúpula de vidro e colunas de metal perfurado cor de cobre"><figcaption style="position:absolute;left:18px;bottom:16px;font:500 12px/1 var(--texto);letter-spacing:.12em;text-transform:uppercase;background:#0E0E0Fcc;padding:8px 10px">Loja conceito · átrio de metal perfurado</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Vértice® é uma marca fictícia criada para fins de portfólio.</span><svg width="28" height="28" viewBox="0 0 100 100" fill="var(--brasa)"><use href="#v"/></svg></div></footer>
+</body>
+</html>

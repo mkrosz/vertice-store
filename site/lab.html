@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>lab</title>
+<style>html,body{margin:0;height:100%;background:#1a1a1c}#c{position:fixed;inset:0}.stage-canvas{width:100%;height:100%;display:block}</style></head>
+<body><div id="c"></div>
+<script type="module">
+import { Stage } from '/src/three/stage.ts';
+import { Shoe } from '/src/three/shoe.ts';
+const p = new URLSearchParams(location.search);
+const stage = new Stage({ container: document.getElementById('c') });
+const shoe = new Shoe();
+stage.root.add(shoe.group);
+stage.root.rotation.y = +(p.get('ry') ?? -0.5);
+stage.root.rotation.x = +(p.get('rx') ?? 0.15);
+shoe.explode = +(p.get('ex') ?? 0);
+shoe.xray = +(p.get('xr') ?? 0);
+window.shoe = shoe; window.stage = stage;
+</script></body></html>

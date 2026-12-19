@@ -1,0 +1,37 @@
+/* cartão de produto: usado no trilho da Home e na grade da Loja */
+.pcard {
+  position: relative;
+  width: clamp(280px, 30vw, 420px);
+  flex: none;
+  display: grid;
+  gap: 14px;
+}
+.pcard__media {
+  position: relative;
+  aspect-ratio: 1 / 1.05;
+  background: var(--vt-grafite);
+  border-radius: 4px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.pcard__media::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(60% 50% at 50% 60%, color-mix(in srgb, var(--glow, #FF4A1C) 26%, transparent), transparent 70%);
+  opacity: 0.6;
+  transition: opacity 0.5s;
+}
+.pcard:hover .pcard__media::before { opacity: 1; }
+.pcard__media img { position: relative; width: 108%; height: auto; max-width: none; transform: rotate(-8deg) translateY(4%); transition: transform 0.7s var(--ease-out); }
+.pcard:hover .pcard__media img { transform: rotate(-14deg) translateY(-2%) scale(1.06); }
+.pcard__badges { position: absolute; top: 14px; left: 16px; display: flex; gap: 6px; z-index: 1; }
+.pcard__info { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.pcard__name { font-size: 32px; }
+.pcard__tag { color: var(--vt-concreto); font-size: 14px; margin-top: 4px; }
+.pcard__price { font-weight: 600; white-space: nowrap; }
+.pcard__price s { color: var(--vt-concreto); font-weight: 400; margin-right: 6px; }
+.pcard__dots { display: flex; gap: 6px; }
+.pcard__dots button { position: relative; cursor: pointer; width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px #ffffff30; }
+.pcard__dots button::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; } /* alvo de 24 px */
+.pcard__dots button[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--vt-asfalto), 0 0 0 3px var(--vt-giz); }

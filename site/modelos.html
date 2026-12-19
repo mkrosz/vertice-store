@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>modelos (dev)</title>
+<style>
+  body{margin:0;background:#1a1a1c;color:#ddd;font:12px/1.3 Inter,system-ui,sans-serif}
+  #g{display:grid;grid-template-columns:repeat(var(--cols,5),1fr);gap:6px;padding:6px}
+  figure{margin:0;background:#232326}
+  img{width:100%;display:block}
+  figcaption{padding:4px 6px}
+</style></head>
+<body><div id="g"></div>
+<script type="module">
+// Bancada só de desenvolvimento (fora do build) para calibrar src/three/models.ts.
+// ?views=side,top,front,iso  ?only=m01,m02  ?cw=giz (cor de teste)  ?cols=5
+import * as THREE from 'three';
+import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
+import { GlbShoe, L } from '/src/three/glbshoe.ts';
+import { MODEL_IDS, MODELS } from '/src/three/models.ts';
+
+const q = new URLSearchParams(location.search);
+if (q.has('nocut')) for (const m of Object.values(MODELS)) delete m.cut;
+if (q.has('nohalf')) for (const m of Object.values(MODELS)) { delete m.half; delete m.islands; }
+const ids = q.get('only')?.split(',') ?? MODEL_IDS;
+const views = (q.get('views') ?? 'side,top').split(',');
+document.getElementById('g').style.setProperty('--cols', q.get('cols') ?? String(views.length > 1 ? 4 : 5));
+const TEST = {
+  giz: { id: 'giz', name: '', upper: '#E9E6DF', midsole: '#D7FF3A', accent: '#FF4A1C' },
+  azul: { id: 'azul', name: '', upper: '#1238FF', midsole: '#F2F0EB', accent: '#D7FF3A', laces: '#F2F0EB' },
+  magenta: { id: 'magenta', name: '', upper: '#E0007A', midsole: '#1C1C1F', accent: '#F2F0EB', laces: '#1C1C1F' },
+  mask: { id: 'mask', name: '', upper: '#ff00ff', midsole: '#00e5ff', accent: '#ffffff', laces: '#ffee00' },
+  noite: { id: 'noite', name: '', upper: '#1c1c1f', midsole: '#FF4A1C', accent: '#D7FF3A' },
+};
+const ORIG = { id: 'o', name: '', upper: '#fff', midsole: '#fff', accent: '#FF4A1C', original: true };
+const cws = (q.get('cw') ?? 'o').split(',').map((k) => TEST[k] ?? ORIG);
+
+const W = Number(q.get('W') ?? 560), H = Math.round(W * 360 / 560);
+const LINES = (q.get('lines') ?? '').split(',').filter(Boolean).map(Number);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x2a2a2e);
+const hdr = await new HDRLoader().loadAsync('/hdri/studio_small_09.hdr');
+hdr.mapping = THREE.EquirectangularReflectionMapping; scene.environment = hdr;
+const grid = new THREE.GridHelper(4, 8, 0xff4a1c, 0x555555); grid.position.y = -0.55; scene.add(grid);
+const arrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(1.5, -0.55, 0), 0.4, 0xd7ff3a); scene.add(arrow);
+const cam = new THREE.OrthographicCamera(-1.9, 1.9, 1.22, -1.22, 0.1, 50);
+const CAMS = {
+  side: [[0, 0.2, 10], [0, 0.2, 0], [0, 1, 0]],
+  top: [[0, 10, 0], [0, 0, 0], [0, 0, -1]],
+  front: [[10, 0.2, 0], [0, 0.2, 0], [0, 1, 0]],
+  iso: [[6, 3.2, 7], [0, 0.1, 0], [0, 1, 0]],
+  back: [[0, 0.2, -10], [0, 0.2, 0], [0, 1, 0]],
+};
+const g = document.getElementById('g');
+for (const id of ids) {
+  for (const cw of cws) {
+  const shoe = new GlbShoe(id, cw);
+  try { await shoe.ready; } catch (e) { g.insertAdjacentHTML('beforeend', `<figure>${id} ERRO ${e.message}</figure>`); continue; }
+  if (q.has('dbg')) shoe.uniforms.uEraseCol.value.forEach((c) => c.set('#ff00ff'));
+  scene.add(shoe.group);
+  if (q.has('normal')) shoe.group.traverse((o) => { if (o.isMesh && !o.material.transparent) o.material = new THREE.MeshNormalMaterial(); });
+  const guides = LINES.map((f, i) => {
+    const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-1.8, f * shoe.height, 1.2), new THREE.Vector3(1.8, f * shoe.height, 1.2)]);
+    const l = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: ['#ff4a1c', '#d7ff3a', '#2b4bff', '#ffffff', '#00e5ff'][i % 5], depthTest: false }));
+    l.renderOrder = 9; shoe.group.add(l); return l;
+  });
+  for (const v of views) {
+    const [p, t, up] = CAMS[v];
+    cam.position.set(...p); cam.up.set(...up); cam.lookAt(...t); cam.updateProjectionMatrix();
+    grid.visible = arrow.visible = v !== 'iso';
+    renderer.render(scene, cam);
+    const fig = document.createElement('figure');
+    fig.innerHTML = `<img src="${renderer.domElement.toDataURL('image/jpeg', 0.85)}"><figcaption>${id} · ${v} · h ${shoe.height.toFixed(2)}</figcaption>`;
+    g.appendChild(fig);
+  }
+  scene.remove(shoe.group);
+  }
+}
+document.title = 'pronto';
+</script></body></html>

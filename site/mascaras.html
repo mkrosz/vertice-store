@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>linha da sola (dev)</title>
+<style>
+  body{margin:0;background:#1a1a1c;color:#ddd;font:12px/1.4 Inter,system-ui,sans-serif}
+  #g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px}
+  figure{margin:0;background:#232326}
+  canvas{width:100%;display:block}
+  figcaption{padding:4px 6px}
+</style></head>
+<body><div id="g"></div>
+<script type="module">
+// Bancada só de desenvolvimento: acha a LINHA DA SOLA de cada modelo.
+// Para cada fatia de ângulo em volta do pé, escolhe a altura que melhor separa as cores de sola
+// e de cabedal (k-means das regiões sem dúvida, cor lida da textura em cada vértice), puxada para
+// a curva padrão do modelo (sole/soleCurve). A linha é suavizada em volta do pé e gravada em
+// public/models/sketchfab/soles/<id>.json; o shader compara a altura do ponto com ela.
+// ?only=m01,m02  ?save=1
+import * as THREE from 'three';
+import { prepareModel, soleAt, SOLE_BINS, L } from '/src/three/glbshoe.ts';
+import { MODELS, MODEL_IDS } from '/src/three/models.ts';
+
+const q = new URLSearchParams(location.search);
+const ids = q.get('only')?.split(',') ?? MODEL_IDS;
+const SAVE = q.get('save') === '1';
+const BINS = SOLE_BINS;
+const g = document.getElementById('g');
+const log = [];
+
+function kmeans(pts, k, it = 10) {
+  if (!pts.length) return [];
+  const c = Array.from({ length: k }, (_, i) => pts[Math.floor(((i + 0.5) / k) * pts.length)].slice());
+  for (let n = 0; n < it; n++) {
+    const s = c.map(() => [0, 0, 0, 0]);
+    for (const p of pts) {
+      let b = 0, bd = 1e9;
+      for (let j = 0; j < k; j++) { const d = (p[0] - c[j][0]) ** 2 + (p[1] - c[j][1]) ** 2 + (p[2] - c[j][2]) ** 2; if (d < bd) (bd = d), (b = j); }
+      s[b][0] += p[0]; s[b][1] += p[1]; s[b][2] += p[2]; s[b][3]++;
+    }
+    s.forEach((v, j) => { if (v[3]) c[j] = [v[0] / v[3], v[1] / v[3], v[2] / v[3]]; });
+  }
+  return c;
+}
+const near = (cs, r, gg, b) => { let bd = 1e9; for (const c of cs) bd = Math.min(bd, (r - c[0]) ** 2 + (gg - c[1]) ** 2 + (b - c[2]) ** 2); return Math.sqrt(bd); };
+
+function texReader(map) {
+  if (!map?.image?.width) return null;
+  map.updateMatrix();
+  const M = map.matrix.elements, S = Math.min(1024, map.image.width);
+  const c = document.createElement('canvas'); c.width = c.height = S;
+  const cg = c.getContext('2d', { willReadFrequently: true });
+  cg.drawImage(map.image, 0, 0, S, S);
+  const d = cg.getImageData(0, 0, S, S).data;
+  return (u, v) => {
+    let x = M[0] * u + M[3] * v + M[6], y = M[1] * u + M[4] * v + M[7];
+    x = ((x % 1) + 1) % 1; y = ((y % 1) + 1) % 1;
+    const o = (Math.min(S - 1, (y * S) | 0) * S + Math.min(S - 1, (x * S) | 0)) * 4;
+    return [d[o] / 255, d[o + 1] / 255, d[o + 2] / 255];
+  };
+}
+
+for (const id of ids) {
+  const cfg = MODELS[id];
+  const p = await prepareModel(id);
+  const mo = cfg.maskOpt ?? {};
+  // amostras: um ponto por vértice (lado de fora, nem topo nem fundo)
+  const smp = [];
+  for (const pt of p.parts) {
+    if (pt.role !== 'upper' && pt.role !== 'sole') continue;
+    const geo = pt.geometry.clone();
+    if (!geo.attributes.normal) geo.computeVertexNormals();
+    const pos = geo.attributes.position, nor = geo.attributes.normal, uv = geo.attributes.uv;
+    const mat = pt.material;
+    const read = uv ? texReader(mat.map) : null;
+    const base = mat.color;
+    const step = Math.max(1, Math.floor(pos.count / 60000));
+    for (let i = 0; i < pos.count; i += step) {
+      const h = pos.getY(i) / p.height, x = pos.getX(i) / (L / 2), z = pos.getZ(i) / (p.width / 2), ny = nor.getY(i);
+      // só a parede de fora: o vetor normal aponta para longe do centro
+      const out = nor.getX(i) * x + nor.getZ(i) * z * (p.width / L);
+      if (out < 0 || Math.abs(ny) > 0.65 || h > 0.8) continue;
+      const c = read ? read(uv.getX(i), uv.getY(i)) : [base.r, base.g, base.b];
+      const forced = pt.role === 'sole' ? 1 : 0;
+      smp.push({ h, x, bin: ((Math.atan2(z, x) + Math.PI) / (2 * Math.PI)) * BINS, r: c[0] * base.r, g: c[1] * base.g, b: c[2] * base.b, forced });
+    }
+  }
+  // cores típicas
+  const lo = mo.lo ?? 0.6, hi = mo.hi ?? 1.7;
+  const sSeed = [], uSeed = [];
+  for (const s of smp) {
+    const sy = soleAt(cfg, s.x);
+    if (s.h < sy * lo) sSeed.push([s.r, s.g, s.b]);
+    else if (s.h > sy * hi + 0.05) uSeed.push([s.r, s.g, s.b]);
+  }
+  const thin = (a) => a.filter((_, i) => i % Math.max(1, Math.floor(a.length / 20000)) === 0);
+  const cS = kmeans(thin(sSeed), mo.k ?? 3), cU = kmeans(thin(uSeed), mo.k ?? 3);
+  for (const s of smp) {
+    const ds = near(cS, s.r, s.g, s.b), du = near(cU, s.r, s.g, s.b);
+    s.score = s.forced ? 1 : cS.length && cU.length ? (du - ds) / (du + ds + 1e-3) : 0;
+  }
+  // por fatia: altura que melhor separa, com custo por fugir da curva padrão
+  const lam = mo.prior ?? 0.6;
+  const line = new Float32Array(BINS), prior = new Float32Array(BINS);
+  const byBin = Array.from({ length: BINS }, () => []);
+  for (const s of smp) byBin[Math.min(BINS - 1, Math.floor(s.bin))].push(s);
+  for (let b = 0; b < BINS; b++) {
+    const th = ((b + 0.5) / BINS) * 2 * Math.PI - Math.PI;
+    const arr = byBin[b].sort((a, c) => a.h - c.h);
+    const xm = arr.length ? arr.reduce((a, s) => a + s.x, 0) / arr.length : Math.cos(th);
+    prior[b] = soleAt(cfg, xm);
+    if (arr.length < 12) { line[b] = prior[b]; continue; }
+    const neg = arr.map((s) => Math.max(0, -s.score)), pos = arr.map((s) => Math.max(0, s.score));
+    const totPos = pos.reduce((a, v) => a + v, 0);
+    let best = 1e18, bestC = prior[b], accNeg = 0, accPos = 0, k = 0;
+    const cmax = Math.min(0.75, prior[b] * (mo.maxF ?? 2.6));
+    for (let c = 0.02; c <= cmax; c += 0.003) {
+      while (k < arr.length && arr[k].h < c) { accNeg += neg[k]; accPos += pos[k]; k++; }
+      const cost = accNeg + (totPos - accPos) + (lam * arr.length * 0.15 * Math.abs(c - prior[b])) / prior[b];
+      if (cost < best) (best = cost), (bestC = c);
+    }
+    line[b] = bestC;
+  }
+  const circ = (a, i) => a[((i % BINS) + BINS) % BINS];
+  const R1 = mo.smooth ?? 3;
+  const med = Array.from(line, (_, i) => { const w = []; for (let d = -R1; d <= R1; d++) w.push(circ(line, i + d)); return w.sort((a, c) => a - c)[R1]; });
+  const sm = med.map((_, i) => { let a = 0; for (let d = -2; d <= 2; d++) a += circ(med, i + d); return a / 5; });
+  if (SAVE) await fetch(`/__mask?name=${id}.json`, { method: 'POST', body: JSON.stringify(sm.map((v) => +v.toFixed(4))) });
+
+  // prévia: pontos (ciano = cor de sola, magenta = cor de cabedal), curva padrão (laranja), linha (branco)
+  const pv = document.createElement('canvas'); pv.width = 600; pv.height = 220;
+  const pg = pv.getContext('2d'); pg.fillStyle = '#111'; pg.fillRect(0, 0, 600, 220);
+  const Y = (h) => 220 - (h / 0.8) * 220;
+  for (const s of smp) if (Math.random() < 0.15) { pg.fillStyle = s.score > 0 ? 'rgba(0,229,255,.45)' : 'rgba(255,0,255,.45)'; pg.fillRect((s.bin / BINS) * 600, Y(s.h), 1.5, 1.5); }
+  const plot = (a, c) => { pg.strokeStyle = c; pg.lineWidth = 2; pg.beginPath(); Array.from(a).forEach((v, i) => pg[i ? 'lineTo' : 'moveTo'](((i + 0.5) / BINS) * 600, Y(v))); pg.stroke(); };
+  plot(prior, '#ff4a1c'); plot(sm, '#fff');
+  const info = `${id} · ${smp.length} pontos · biqueira no centro, calcanhar nas pontas`;
+  log.push(info);
+  const fig = document.createElement('figure');
+  fig.appendChild(pv);
+  fig.insertAdjacentHTML('beforeend', `<figcaption>${info}</figcaption>`);
+  g.appendChild(fig);
+}
+window.__log = log;
+document.title = 'pronto';
+</script></body></html>
