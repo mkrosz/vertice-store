@@ -254,6 +254,7 @@ Cada tênis tem de 3 a 4 cores definidas pelos tokens (Asfalto/Brasa, Giz/Lima, 
 - 2026-12-19 — **Página 404** (`site/404.html`, `src/pages/notfound.ts`, `src/styles/notfound.css`): "404" gigante com o `wordFx` (ondas + pontilhado no mouse/dedo), um par do catálogo sorteado a cada visita flutuando sem gravidade (arrastar gira com inércia; tocar dá um giro), fundo `grainGradient` ripple + anel de `dithering` sphere, link para o par perdido, "Voltar ao início" e "Ver a loja". Mostra o endereço errado. Vite com `appType: 'mpa'` e plugin `vt-not-found` (dev e preview devolvem a 404 com status 404 para páginas que não existem); na Vercel o `404.html` da raiz do build é usado sozinho.
 - 2026-12-19 — Shader do `GlbShoe`: bloco do raio-X só em materiais com luz (`#ifdef STANDARD`); peças `MeshBasicMaterial` (Poça Kids) quebravam a compilação.
 - 2026-12-19 — 404: topo só com a logo (`body.is-bare` esconde links, sacola e menu), pedido do usuário. Etiqueta "VANS" do Rampa: usuário pediu para ignorar.
+- 2026-12-19 — 404 no celular: "404" a 62vw (quase a largura toda, 60vw em telas baixas) e o tênis centralizado no meio da palavra, na frente do zero, como no desktop.
 
 ## 10. Perguntas em aberto
 - ~~Git: criar repositório e publicar no GitHub?~~ Feito em 2026-12-19: https://github.com/mkrosz/vertice-store (público desde 2026-12-19).
@@ -329,3 +330,4 @@ npm run build    # checa tipos e gera dist/
 | 2026-12-19 | Repositório público. Build de produção testado: tênis 3D carregam. | Usuário publicar na Vercel (Root Directory `site`). |
 | 2026-12-19 | Página 404 com 3D, shaders e volta ao início; testada no dev e no build de produção (desktop e celular). Corrigido erro de shader do Poça Kids. | Publicar na Vercel. |
 | 2026-12-19 | 404 com o topo só com a logo (desktop e celular); botões cabem até 320 px. | Publicar na Vercel. |
+| 2026-12-19 | 404 no celular com a palavra grande e o tênis na frente do zero (testado em 375 e 320 px). | Publicar na Vercel. |

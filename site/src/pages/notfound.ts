@@ -59,9 +59,9 @@ function place() {
   const hero = document.querySelector<HTMLElement>('.lost')!.getBoundingClientRect();
   let f = 0.42; // fração da altura (0 = topo)
   if (innerWidth <= 900) {
+    // como no desktop: o tênis na frente do zero, no meio da palavra
     const word = document.querySelector<HTMLElement>('.lost__word-line')!.getBoundingClientRect();
-    const meta = document.querySelector<HTMLElement>('.lost__meta')!.getBoundingClientRect();
-    if (hero.height && meta.height) f = ((word.bottom - word.height * 0.25 + meta.top) / 2 - hero.top) / hero.height;
+    if (hero.height && word.height) f = (word.top + word.height * 0.5 - hero.top) / hero.height;
   }
   pivot.position.y = cam.position.y + halfH * (1 - 2 * f) + 0.2;
   stage.shadow.position.y = pivot.position.y - 1.3;
