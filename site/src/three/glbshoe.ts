@@ -469,11 +469,14 @@ const FRAG_XRAY = `
 // o material original do modelo 1 vem como BLEND, com partes do cabedal semitransparentes na textura:
 // o tênis é sempre sólido; só o raio-X deixa ver através
 diffuseColor.a = 1.0;
+// materiais sem luz (MeshBasic, ex.: peças do Poça Kids) não têm vViewPosition/normal: sem raio-X neles
+#ifdef STANDARD
 if (uXray > 0.001) {
   float vtF = pow(1.0 - clamp(abs(dot(normalize(vViewPosition), normal)), 0.0, 1.0), 2.0);
   outgoingLight = mix(outgoingLight, uXrayColor * (0.18 + vtF * 1.7), uXray);
   diffuseColor.a = mix(diffuseColor.a, 0.03 + vtF * 0.8, uXray);
 }
+#endif
 #include <opaque_fragment>
 `;
 const FRAG_BODY = `
@@ -518,7 +521,7 @@ function patch(mat: THREE.Material, u: Record<string, THREE.IUniform>, role: Rol
       .replace('#include <opaque_fragment>', FRAG_XRAY)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += uSole * uGlow * 0.55 * vtSole;');
   };
-  m.customProgramCacheKey = () => 'vt-glbshoe';
+  m.customProgramCacheKey = () => 'vt-glbshoe-' + m.type;
   return m;
 }
 

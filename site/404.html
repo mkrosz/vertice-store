@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada — Vértice</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main>
+    <section class="lost" aria-labelledby="lost-title">
+      <div class="paper-bg" id="lost-bg" aria-hidden="true"></div>
+      <div class="paper-bg lost__dots" id="lost-dots" aria-hidden="true"></div>
+      <div class="lost__word d" aria-hidden="true"><span class="lost__word-line">404</span></div>
+      <div class="lost__stage" id="lost-stage" data-cursor="Gire"></div>
+
+      <div class="lost__meta wrap">
+        <div class="lost__intro">
+          <p class="eyebrow"><b>Erro 404</b> Fora da rota</p>
+          <h1 class="d lost__title" id="lost-title">Saiu da<br>pista.</h1>
+          <p class="lost__sub">Esta página não existe ou mudou de lugar. 0 m percorridos aqui. Volte ao início e retome o ritmo.</p>
+          <p class="lost__path" data-path hidden></p>
+        </div>
+        <div class="lost__side">
+          <p class="lost__found" data-found hidden></p>
+          <div class="lost__ctas">
+            <a class="btn" href="/" data-cursor="link">Voltar ao início <span class="arrow">→</span></a>
+            <a class="btn ghost" href="/loja/">Ver a loja</a>
+          </div>
+        </div>
+      </div>
+      <p class="lost__hint" aria-hidden="true">Arraste para girar o par perdido</p>
+    </section>
+  </main>
+  <script type="module" src="/src/pages/notfound.ts"></script>
+</body>
+</html>
