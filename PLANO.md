@@ -249,9 +249,10 @@ Cada tênis tem de 3 a 4 cores definidas pelos tokens (Asfalto/Brasa, Giz/Lima, 
   - Flash de HTML na troca de página: plugin `vt-transition-cover` no `vite.config.ts` injeta no `<head>` um script que cobre a tela com brasa se `vt-transition` estiver marcado; o `main.ts` tira a capa quando a cortina está no lugar (rede de segurança de 4 s).
 - 2026-12-19 — **Barra de rolagem discreta** (`base.css`): 6 px, sem setas, trilho transparente, alça giz a 15% (brasa no hover); Firefox usa `scrollbar-width: thin`.
 - 2026-12-19 — **Tênis sempre sólido:** os GLBs 01 (Ápice) e 10 (Aresta) vêm com material `BLEND` e partes semitransparentes na textura. `patch()` em `glbshoe.ts` força `transparent=false` e o shader fixa `diffuseColor.a = 1` antes do raio-X; só o raio-X (Ápice, capítulo da placa) deixa ver através. O recorte `alphaTest` (MASK) foi mantido. Miniaturas de `apice-01` e `aresta` regeradas.
+- 2026-12-19 — **Git:** repositório `mkrosz/vertice-store` (privado), branch `main`. Fora do Git (`.gitignore`): `node_modules`, `site/dist`, `assets-src/` (originais de 458 MB), `.playwright-mcp/`.
 
 ## 10. Perguntas em aberto
-- Git: criar repositório e publicar no GitHub?
+- ~~Git: criar repositório e publicar no GitHub?~~ Feito em 2026-12-19: https://github.com/mkrosz/vertice-store (privado). Tornar público quando quiser mostrar.
 
 ---
 
@@ -320,3 +321,4 @@ npm run build    # checa tipos e gera dist/
 | 2026-12-19 | Segunda rodada: fundo da espuma sempre visível (atrás do tênis), sombra sem faixa, botões da compra no celular menores, efeito do ÁPICE com o dedo, troca de página sem flash de HTML. Build passa, console sem erros. | Usuário revisar no celular real. Decidir o Git. |
 | 2026-12-19 | Barra de rolagem discreta em todo o site. | Usuário revisar no celular real. Decidir o Git. |
 | 2026-12-19 | Ápice 01 sem partes transparentes (material forçado sólido; raio-X intacto). Aresta corrigido junto. 8 miniaturas regeradas. Build passa. | Se quiser, regerar o plugin do Figma com as novas miniaturas. Decidir o Git. |
+| 2026-12-19 | Projeto no GitHub: https://github.com/mkrosz/vertice-store (privado, branch `main`, 246 arquivos, ~85 MB). | Decidir se torna público; publicar o site (GitHub Pages, Vercel ou Netlify). |
