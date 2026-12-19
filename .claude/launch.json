@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "vertice-dev", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "site", "run", "dev"], "port": 5180, "url": "http://127.0.0.1:5180" }
+    { "name": "vertice-dev", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "site", "run", "dev"], "port": 5180, "url": "http://127.0.0.1:5180" },
+    { "name": "vertice-prod", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "site", "run", "preview", "--", "--port", "5181", "--host", "127.0.0.1"], "port": 5181, "url": "http://127.0.0.1:5181" }
   ]
 }
